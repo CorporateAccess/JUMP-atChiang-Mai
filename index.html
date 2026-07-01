@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>ตลาดหลักทรัพย์ฯ สัญจร เชียงใหม่ | BINGO JUMP+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Sarabun:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #061f45;
+  --gold: #d4af37;
+  --brick: #b24a2c;
+  --bg-clean: #fdfaf5; /* โทนขาวนวลสะอาดตาสไตล์ล้านนา */
+  --cell-bg: #ffffff;
+}
+
+html, body {
+  margin: 0; padding: 0; width: 100%; min-height: 100%; overflow-x: hidden;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--bg-clean);
+  /* ลายกนกไทยประยุกต์จางๆ ที่ฉากหลัง เพื่อเน้นความสะอาดตา */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 0 C65 20, 80 35, 120 40 C80 45, 65 60, 60 120 C55 60, 40 45, 0 40 C40 35, 55 20, 60 0 Z' fill='%23d4af37' fill-opacity='0.04'/%3E%3C/svg%3E");
+  color: var(--navy);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Sarabun', sans-serif;
+}
+.container {
+  width: 100%; max-width: 520px; margin: auto; padding: 14px;
+}
+.hero {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(212, 175, 55, 0.3); /* กรอบทองพรีเมียม */
+  border-radius: 24px; padding: 24px;
+  box-shadow: 0 12px 40px rgba(178, 74, 44, 0.06);
+}
+.topbar {
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding-bottom: 18px; margin-bottom: 16px;
+}
+.event-title {
+  /* ใช้ฟอนต์ดีไซน์ล้านนาตัวโตเด่นชัด อยู่บรรทัดเดียวกัน */
+  font-family: 'Charm', cursive;
+  font-size: clamp(24px, 6.8vw, 36px); 
+  font-weight: 700; 
+  color: var(--brick); 
+  letter-spacing: 0.5px; 
+  line-height: 1.1; 
+  white-space: nowrap;
+}
+.game-title {
+  font-family: 'Charm', cursive;
+  font-size: clamp(26px, 7.5vw, 38px); 
+  font-weight: 700; 
+  margin-top: -2px; 
+  letter-spacing: 0.5px; 
+  color: var(--navy);
+}
+.plus {
+  color: var(--gold);
+}
+.grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px;
+}
+.cell {
+  aspect-ratio: 1/1; background: var(--cell-bg); color: var(--navy); border-radius: 16px;
+  display: flex; justify-content: center; align-items: center; 
+  font-weight: 800; /* ปรับตัวหนังสือในช่องให้หนาเป็นพิเศษ (Extra Bold) */
+  font-size: clamp(14px, 4.5vw, 20px); text-align: center;
+  border: 2px solid rgba(212, 175, 55, 0.6); /* ปรับกรอบสี่เหลี่ยมในตารางให้เป็นสีทองเด่นชัด */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+  cursor: pointer; padding: 6px; user-select: none;
+  transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.cell:active {
+  transform: scale(0.95);
+}
+/* สไตล์ช่องที่ถูกคลิกเลือก (Checked) */
+.cell.checked {
+  background: linear-gradient(135deg, #b24a2c, #d96241); color: white; border-color: var(--brick);
+}
+/* สไตล์ช่องที่ชนะบิงโก (Win) */
+.cell.win {
+  outline: 3px solid var(--gold); animation: glow 1.5s infinite;
+}
+@keyframes glow {
+  50% { box-shadow: 0 0 15px rgba(212, 175, 55, 0.8); }
+}
+
+/* อนิเมชันป๊อปอัปคำว่า BINGO ขนาดใหญ่ตรงกลางจอ */
+.bingo-popup {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.5);
+  font-size: clamp(60px, 18vw, 110px); font-weight: 900; color: var(--gold);
+  text-shadow: 0 4px 20px rgba(178, 74, 44, 0.3); opacity: 0; pointer-events: none; z-index: 100;
+}
+.bingo-popup.animate {
+  animation: popFade 1.6s forwards ease-out;
+}
+@keyframes popFade {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+  40% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  80% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="hero">
+    <div class="topbar">
+      <div class="event-title">ตลาดหลักทรัพย์ฯ สัญจร เชียงใหม่</div>
+      <div class="game-title">BINGO <span class="plus">JUMP+ เจ้า</span></div>
+    </div>
+    
+    <div class="grid" id="grid"></div>
+  </div>
+</div>
+
+<div id="bingoPopup" class="bingo-popup">BINGO!</div>
+
+<script>
+let board = [];
+let winningCells = [];
+let lastBingoCount = 0;
+
+/* ดึงชุดคำศัพท์รายชื่อหุ้นเดิมของกลุ่มบริษัท JUMP+ กลับมาทั้งหมดตามไฟล์ต้นฉบับของคุณ */
+const items = ['A5','AAV','ABM','ADVICE','AGE','ALLA','ALT','ARIP','ASTR','ASW','ATLAS','ATP30','AURA','BAFS','BBIK','BCH','BCPG','BE8','BEYOND','BIS','BLC','BPS','BRI','CEYE','CFARM','CHAO','CHAYO','CHOW','CIVIL','CMAN','CMC','COCOCO','CPANEL','CWT','DEMCO','EKH','ERW','ETE','FLOYD','FM','FPI','FSMART','FTE','GCAP','HARN','HENG','IIG','INSET','IP','ITTHI','IVF','JAK','JMART','JMT','JSP','JUBILE','KBS','KCG','KJL','KLINIQ','KUMWEL','LEO','LTMH','MAGURO','MASTEC','MCA','MEDEZE','MENA','MGC','MGT','MMM','MOONG','MOSHI','MTC','NAM','NAT','NEO','NTF','ORI','ORN','PANEL','PCE','PDG','PDJ','PJW','PL','PRI','PRTR','PSP','PTT','PTTEP','RJH','RT','S','SAF','SALEE','SCL','SCN','SE','SEI','SHR','SINGER','SJWD','SKIN','SMD100','SMO','SNNP','SNPS','SO','SPALI','SPRC','STC','STECH','SUN','TBN','TEGH','THAI','THMUI','TISCO','TITLE','TMAN','TMC','TNP','TNR','TPLAS','TQM','TURBO','TVO','TWPC','UAC','UBA','UREKA','VARO','VIH','WARRIX','WGE','WICE','WINNER','WP','XO','YONG','ZIGA'];
+
+// อัลกอริทึม Fisher-Yates Shuffle สุ่มกระจายตัวอย่างมีประสิทธิภาพ 100%
+function shuffle(arr) {
+  let array = [...arr];
+  for (let i = array.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+function generateBoard() {
+  board = shuffle(items).slice(0, 9).map(t => ({ text: t, checked: false }));
+  winningCells = [];
+  lastBingoCount = 0;
+  render();
+}
+
+function render() {
+  const g = document.getElementById('grid');
+  g.innerHTML = '';
+  board.forEach((c, i) => {
+    const d = document.createElement('div');
+    d.className = 'cell' + (c.checked ? ' checked' : '') + (winningCells.includes(i) ? ' win' : '');
+    d.textContent = c.text;
+    d.onclick = () => {
+      board[i].checked = !board[i].checked;
+      check();
+      render();
+    };
+    g.appendChild(d);
+  });
+}
+
+function check() {
+  let count = 0;
+  winningCells = [];
+  const lines = [
+    [0,1,2], [3,4,5], [6,7,8], // แนวนอน
+    [0,3,6], [1,4,7], [2,5,8], // แนวตั้ง
+    [0,4,8], [2,4,6]           // แนวทแยง
+  ];
+  
+  lines.forEach(line => {
+    if (line.every(i => board[i].checked)) {
+      count++;
+      winningCells.push(...line);
+    }
+  });
+  
+  const popup = document.getElementById('bingoPopup');
+  if (count > lastBingoCount) {
+    popup.classList.remove('animate');
+    void popup.offsetWidth; // รีเซ็ต CSS Animation Trigger
+    popup.classList.add('animate');
+  }
+  lastBingoCount = count;
+}
+
+// เริ่มต้นสร้างบอร์ดทันทีเมื่อโหลดหน้าเว็บ
+generateBoard();
+</script>
+</body>
+</html>
